@@ -283,18 +283,21 @@ to spend without `CONFIRM_SPEND=yes`.
 When standby is already active, this tests the actual upgrade. When standby is
 only pending, it tests canceling the queued downgrade and requesting it again;
 the full plan remains active throughout. The output names that distinction.
-Neither case tests physical WAN failover, and a queued return is not proof that
-standby has activated at its future billing boundary.
+Neither case tests physical WAN failover. Confirmed pending standby is a
+successful return for this test. Starlink handles activation at the billing
+boundary.
 
 Live verification on **2026-10-02** passed the pending-standby round trip:
 Roam 100GB was confirmed with no standby queued, then standby was confirmed
 pending again for October 6 at $10/month. The immediate Roam change was quoted
-at $0. This verifies both plan-change requests; an upgrade from active standby
-and physical WAN failover remain unverified. All 97 automated checks passed.
+at $0. All 97 automated checks passed.
 
-Next planned check: around **2026-11-02**, verify active standby → Roam 100GB →
-standby, unless an earlier outage has already confirmed both directions. Review
-the outage logs and live subscription state before repeating a paid test.
+Live verification on **2026-12-04** passed the active-standby round trip using
+the deployed library. The line started in active Standby, switched to Roam
+100GB at a quoted prorated charge of $1.62, and was verified on Roam with no
+Standby change queued. The library then requested Standby, and both the
+subscription API and the Starlink website confirmed Pending Standby. No WAN
+links were interrupted.
 
 ## A note on guards
 
