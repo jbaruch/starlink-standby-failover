@@ -283,9 +283,14 @@ to spend without `CONFIRM_SPEND=yes`.
 When standby is already active, this tests the actual upgrade. When standby is
 only pending, it tests canceling the queued downgrade and requesting it again;
 the full plan remains active throughout. The output names that distinction.
-Neither case tests physical WAN failover. Confirmed pending standby is a
-successful return for this test. Starlink handles activation at the billing
-boundary.
+This script leaves both WAN links untouched. Confirmed pending standby is a
+successful return for the account-side test. Starlink handles activation at
+the billing boundary.
+
+An **October 2026 physical WAN failover test** exercised the failover and
+exposed a separate failure in the return to Standby. The October 2 fix
+(`65f0022`) stopped hardcoding the obsolete Standby product ID and corrected
+how the library submits and verifies plan changes.
 
 Live verification on **2026-10-02** passed the pending-standby round trip:
 Roam 100GB was confirmed with no standby queued, then standby was confirmed
